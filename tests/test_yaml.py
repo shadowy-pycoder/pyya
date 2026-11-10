@@ -7,10 +7,29 @@ import pyya
 
 config_path = Path(__file__).parent / 'testdata/config.yaml'
 default_config_path = Path(__file__).parent / 'testdata/default.config.yaml'
+default_config_path_different_ext = Path(__file__).parent / 'testdata/default.config.dist'
 
 
 def test_default_setup() -> None:
     config = pyya.init_config(config=config_path, default_config=default_config_path, validate_data_types=False)
+    assert config.app.name == 'myapp_changed'
+    assert config.database.user == 'myuser_changed'
+    assert config.database.password == 'mypass_changed'
+    assert config.database.name == 'mydb_changed'
+    assert len(config.database.replicas) == 2
+    assert config.logging.level == 'debug'
+    assert len(config.cache.servers) == 1
+    assert len(config.admins) == 1
+    assert config.cache.ttlSeconds == 500
+    assert config.errors[1] == 'error 1'
+    assert config.environments['prod-env'][1] == 'test'
+    assert config.logging.handlers.console['class'] == 'logging.StreamHandler'
+
+
+def test_default_setup_different_ext() -> None:
+    config = pyya.init_config(
+        config=config_path, default_config=default_config_path_different_ext, validate_data_types=False
+    )
     assert config.app.name == 'myapp_changed'
     assert config.database.user == 'myuser_changed'
     assert config.database.password == 'mypass_changed'

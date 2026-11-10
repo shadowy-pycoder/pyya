@@ -22,22 +22,6 @@ def test_raise_err_default_file_not_found() -> None:
         )
 
 
-def test_raise_err_wrong_ext() -> None:
-    with pytest.raises(pyya.PyyaError, match=r'config.txt file format is not supported'):
-        _ = pyya.init_config(
-            config=config_wrong_ext,
-            default_config=default_config_path,
-        )
-
-
-def test_raise_err_default_wrong_ext() -> None:
-    with pytest.raises(pyya.PyyaError, match=r'config.txt file format is not supported'):
-        _ = pyya.init_config(
-            config=config_path,
-            default_config=config_wrong_ext,
-        )
-
-
 def test_raise_err_corrupted() -> None:
     with pytest.raises(pyya.PyyaError, match=r'corrupted.yaml file is corrupted'):
         _ = pyya.init_config(

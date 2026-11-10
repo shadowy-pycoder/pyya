@@ -216,9 +216,7 @@ def init_config(
         try:
             try:
                 file_path = Path(default_config)
-                if (ext := file_path.suffix) not in ('.yaml', '.yml', '.toml'):
-                    raise PyyaError(f'{default_config} file format is not supported') from None
-                file_handler = _yaml.safe_load if ext in ('.yaml', '.yml') else _toml.load
+                file_handler = _toml.load if file_path.suffix in ('.toml') else _yaml.safe_load
                 with open(Path(default_config)) as fstream:
                     _default_raw_data: Optional[ConfigType] = file_handler(fstream)
             except (_yaml.YAMLError, _toml_decoder.TomlDecodeError) as e:
