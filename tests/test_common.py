@@ -91,4 +91,7 @@ def test_generate_stub_exist() -> None:
     else:
         pytest.fail(reason="Exception wasn't raised")
     finally:
-        config_stub.unlink(missing_ok=True)
+        try:
+            config_stub.unlink()
+        except FileNotFoundError:
+            pass

@@ -259,7 +259,8 @@ def init_config(
 
     try:
         file_path = Path(config)
-        if (ext := file_path.suffix) not in ('.yaml', '.yml', '.toml'):
+        ext = file_path.suffix
+        if ext not in ('.yaml', '.yml', '.toml'):
             raise PyyaError(f'{config} file format is not supported') from None
         file_handler = _yaml.safe_load if ext in ('.yaml', '.yml') else _toml.load
         with open(Path(config)) as fstream:
@@ -296,7 +297,8 @@ def init_config(
             ConfigModel, _ = _model_and_stub_from_dict('ConfigModel', _default_raw_data)
             try:
                 validated_raw_data = ConfigModel.model_validate(_raw_data)
-                if extra_sections := validated_raw_data.extra_flat:  # type: ignore
+                extra_sections = validated_raw_data.extra_flat
+                if extra_sections:
                     if warn_extra_sections:
                         logger.warning(f'The following extra sections will be ignored:\n{pformat(extra_sections)}')
                     # remove extra sections from resulting config
